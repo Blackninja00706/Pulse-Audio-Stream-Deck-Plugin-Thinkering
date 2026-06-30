@@ -1,5 +1,5 @@
 {
-  "name": "com.sfgrimes.pipewire-audio",
+  "name": "com.blackninja.pipewire-audio-test",
   "version": "1.2.0",
   "description": "PipeWire Native Audio Control Plugin for OpenDeck",
   "main": "index.js",

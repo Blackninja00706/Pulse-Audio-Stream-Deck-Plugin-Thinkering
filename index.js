@@ -1,6 +1,16 @@
 const WebSocket = require("ws");
 const { spawn } = require("child_process");
 const pipewire = require("./pipewire");
+const fs = require('fs');
+
+function fileExists(pathToFile) {
+  try {
+      fs.accessSync(pathToFile, fs.constants.F_OK);
+      console.log('File exists');
+  } catch (err) {
+      console.error(`File does not exist: ${err}`);
+  }
+}
 
 // --- CLI arg parsing ---
 // OpenDeck launches plugins with: -port <port> -pluginUUID <uuid> -registerEvent <event> -info <json>
@@ -19,7 +29,7 @@ if (!port || !pluginUUID || !registerEvent) {
 }
 
 // --- Action UUID prefix ---
-const PREFIX = "com.sfgrimes.pipewire-audio.";
+const PREFIX = "com.blackninja.pipewire-audio-test.";
 
 // --- Context tracking ---
 // Map of context string -> { action, short, context, settings, controller, ... }
@@ -50,6 +60,13 @@ const lastTitleCache = new Map();
 const lastImageCache = new Map();
 const lastStateCache = new Map();
 const lastFeedbackCache = new Map();
+const appIconCache = new Map();
+
+// TODO: rm testing
+appIconCache.set("defaultAppIcon", "icons/apps/firefox.png")
+fileExists("/home/gaming/Documents/git/SD/Pulse-Audio-Stream-Deck-Plugin-Thinkering/icons/apps/firefox.png")
+fileExists("/home/gaming/Documents/git/SD/Pulse-Audio-Stream-Deck-Plugin-Thinkering/icons/apps/Firefox.png")
+fileExists("/home/gaming/Documents/git/SD/Pulse-Audio-Stream-Deck-Plugin-Thinkering/icons/apps/firefox.svg")
 
 function setTitle(context, title) {
   if (lastTitleCache.get(context) === title) return;
@@ -87,7 +104,7 @@ function sendFeedback(context, payload) {
 }
 
 // --- 48×48 SVG icons for the $B1 encoder layout icon slot ---
-const ENCODER_ICONS = {
+const ENCODER_ICONS_FALLBACK = {
   speaker: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff"/><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" fill="#fff"/><path d="M19 12c0 2.87-1.65 5.36-4 6.58v2.16c3.44-1.35 6-4.73 6-8.74s-2.56-7.39-6-8.74v2.16c2.35 1.22 4 3.71 4 6.58z" fill="#fff"/></svg>`,
   microphone: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" fill="#fff"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" fill="#fff"/></svg>`,
   app: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z" fill="#fff"/></svg>`,
@@ -384,11 +401,17 @@ function updateDisplay(ctx, data) {
     setState(ctx.context, ctx.isActive ? 0 : 1);
     if (ctx.controller === "Encoder") {
       const fb = {
+        // custom title test
         title: { value: title, font: { size: 19, weight: 600 } },
         value: ctx.isActive ? "Active" : "Inactive",
         indicator: { value: pct, subtype: 4, bar_bg_c: "#333", bar_fill_c: ctx.isActive ? "#4caf50" : "#666" },
       };
-      if (ENCODER_ICONS[ctx.iconType]) fb.icon = ENCODER_ICONS[ctx.iconType];
+      const appIcon = appIconCache.get("defaultAppIcon");
+      if (appIcon) {
+        fb.icon = appIcon;
+      } else {
+        if (ENCODER_ICONS_FALLBACK[ctx.iconType]) fb.icon = ENCODER_ICONS_FALLBACK[ctx.iconType];
+      }     
       sendFeedback(ctx.context, fb);
     }
     return;
@@ -412,7 +435,15 @@ function updateDisplay(ctx, data) {
       value: muted ? "MUTED" : `${pct}%`,
       indicator: { value: pct, subtype: 4, bar_bg_c: "#333", bar_fill_c: muted ? "#666" : "#fff" },
     };
-    if (ENCODER_ICONS[ctx.iconType]) fb.icon = ENCODER_ICONS[ctx.iconType];
+    // TODO: if muted then other icon?
+    const appIcon2 = appIconCache.get("defaultAppIcon");
+    // TODO: temp manual solution
+    const appIcon = "icons/apps/" + title + ".png";
+    if (appIcon) {
+      fb.icon = appIcon;
+    } else {
+      if (ENCODER_ICONS_FALLBACK[ctx.iconType]) fb.icon = ENCODER_ICONS_FALLBACK[ctx.iconType];
+    }
     sendFeedback(ctx.context, fb);
   }
 }

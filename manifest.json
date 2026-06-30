@@ -1,10 +1,10 @@
 {
-  "Name": "PipeWire Audio Control",
-  "Description": "Native PipeWire audio control for Linux — master volume, mic, and per-app control.",
-  "Author": "sfgrimes",
-  "Version": "1.2.0",
+  "Name": "PipeWire Audio Control Thinkering",
+  "Description": "Testing",
+  "Author": "blackninja",
+  "Version": "0.1",
   "Icon": "icons/plugin",
-  "Category": "Audio",
+  "Category": "Audio Test",
   "CategoryIcon": "icons/plugin",
   "CodePathLin": "index.js",
   "OS": [
@@ -19,8 +19,8 @@
   "SDKVersion": 2,
   "Actions": [
     {
-      "UUID": "com.sfgrimes.pipewire-audio.volume",
-      "Name": "Master Volume",
+      "UUID": "com.blackninja.pipewire-audio-test.volume",
+      "Name": "Master Volume Test",
       "Icon": "icons/volume-up",
       "Tooltip": "Increase or decrease master volume",
       "Controllers": [
@@ -50,8 +50,8 @@
       ]
     },
     {
-      "UUID": "com.sfgrimes.pipewire-audio.micvolume",
-      "Name": "Mic Volume",
+      "UUID": "com.blackninja.pipewire-audio-test.micvolume",
+      "Name": "Mic Volume Test",
       "Icon": "icons/mic-up",
       "Tooltip": "Increase or decrease microphone volume",
       "Controllers": [
@@ -81,8 +81,8 @@
       ]
     },
     {
-      "UUID": "com.sfgrimes.pipewire-audio.appvolume",
-      "Name": "App Volume",
+      "UUID": "com.blackninja.pipewire-audio-test.appvolume",
+      "Name": "App Volume Test",
       "Icon": "icons/app-volume-up",
       "Tooltip": "Increase or decrease application volume",
       "Controllers": [
@@ -112,8 +112,8 @@
       ]
     },
     {
-      "UUID": "com.sfgrimes.pipewire-audio.outputvolume",
-      "Name": "Output Volume",
+      "UUID": "com.blackninja.pipewire-audio-test.outputvolume",
+      "Name": "Output Volume Test",
       "Icon": "icons/output-volume-up",
       "Tooltip": "Increase or decrease output device volume",
       "Controllers": [
@@ -143,8 +143,8 @@
       ]
     },
     {
-      "UUID": "com.sfgrimes.pipewire-audio.inputvolume",
-      "Name": "Input Volume",
+      "UUID": "com.blackninja.pipewire-audio-test.inputvolume",
+      "Name": "Input Volume Test",
       "Icon": "icons/mic-up",
       "Tooltip": "Increase or decrease input device volume",
       "Controllers": [
@@ -174,8 +174,8 @@
       ]
     },
     {
-      "UUID": "com.sfgrimes.pipewire-audio.pushtotalk",
-      "Name": "Push to Talk",
+      "UUID": "com.blackninja.pipewire-audio-test.pushtotalk",
+      "Name": "Push to Talk Test",
       "Icon": "icons/mic-mute",
       "Tooltip": "Hold to unmute mic. Red = muted, green = live.",
       "Controllers": [
@@ -196,8 +196,8 @@
       ]
     },
     {
-      "UUID": "com.sfgrimes.pipewire-audio.switchoutput",
-      "Name": "Switch Output Device",
+      "UUID": "com.blackninja.pipewire-audio-test.switchoutput",
+      "Name": "Switch Output Device Test",
       "Icon": "icons/output-volume-up",
       "Tooltip": "Set selected output device as system default",
       "Controllers": [
@@ -227,8 +227,8 @@
       ]
     },
     {
-      "UUID": "com.sfgrimes.pipewire-audio.switchinput",
-      "Name": "Switch Input Device",
+      "UUID": "com.blackninja.pipewire-audio-test.switchinput",
+      "Name": "Switch Input Device Test",
       "Icon": "icons/mic-up",
       "Tooltip": "Set selected input device as system default",
       "Controllers": [

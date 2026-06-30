@@ -1,5 +1,10 @@
 # PipeWire Audio Control for OpenDeck
 
+
+> [!WARNING]
+> This plugin is a Fork and currently not in a usable state.
+
+
 A Stream Deck plugin for controlling PipeWire audio on Linux via [OpenDeck](https://github.com/ninjadev64/OpenDeck).
 
 ## Features
@@ -17,7 +22,7 @@ A Stream Deck plugin for controlling PipeWire audio on Linux via [OpenDeck](http
 ## Requirements
 
 - Linux with [PipeWire](https://pipewire.org/) and [WirePlumber](https://pipewire.pages.freedesktop.org/wireplumber/)
-- [OpenDeck](https://github.com/ninjadev64/OpenDeck) >= 2.0
+- [OpenDeck](https://github.com/ninjadev64/OpenDeck) >= 2.13.0
 - Node.js
 - System tools: `wpctl`, `pactl`, `pw-dump`
 
@@ -27,24 +32,22 @@ A Stream Deck plugin for controlling PipeWire audio on Linux via [OpenDeck](http
 ./build.sh
 ```
 
-Installs dependencies and produces `builds/com.sfgrimes.pipewire-audio.streamDeckPlugin`, which can be installed through OpenDeck.
-
 ## Actions
 
-| Action | Description |
-|--------|-------------|
-| Volume Up / Down | Adjust master output volume |
-| Mute Toggle | Toggle master output mute |
-| Mic Up / Down | Adjust default microphone volume |
-| Mic Mute | Toggle default microphone mute |
-| App Volume Up / Down | Adjust a specific app's volume |
-| App Mute | Toggle a specific app's mute state |
-| Output Volume Up / Down | Adjust a specific output device's volume |
-| Output Mute | Toggle a specific output device's mute state |
-| Input Volume Up / Down | Adjust a specific input device's volume |
-| Input Mute | Toggle a specific input device's mute state |
-| Switch Output Device | Set a specific output device as the system default |
-| Switch Input Device | Set a specific input device as the system default |
+| Action                  | Description                                        |
+| ----------------------- | -------------------------------------------------- |
+| Volume Up / Down        | Adjust master output volume                        |
+| Mute Toggle             | Toggle master output mute                          |
+| Mic Up / Down           | Adjust default microphone volume                   |
+| Mic Mute                | Toggle default microphone mute                     |
+| App Volume Up / Down    | Adjust a specific app's volume                     |
+| App Mute                | Toggle a specific app's mute state                 |
+| Output Volume Up / Down | Adjust a specific output device's volume           |
+| Output Mute             | Toggle a specific output device's mute state       |
+| Input Volume Up / Down  | Adjust a specific input device's volume            |
+| Input Mute              | Toggle a specific input device's mute state        |
+| Switch Output Device    | Set a specific output device as the system default |
+| Switch Input Device     | Set a specific input device as the system default  |
 
 All actions support both keypad (button) and encoder (dial) controllers. The volume step size is configurable per action from the property inspector.
 
